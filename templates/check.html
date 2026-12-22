@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Check Application Status</h1>
+<p class="lead">Use your application reference, or your full name plus email.</p>
+
+{% if error %}<div class="note err">{{ error }}</div>{% endif %}
+
+{% if result %}
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+    <div>
+      <h2>{{ result['full_name'] }}</h2>
+      <p class="mut">{{ result['community'] }} · Ref: <span class="code">{{ result['code'] }}</span></p>
+    </div>
+    <span class="pill {{ css }}">{{ label }}</span>
+  </div>
+  
+  <hr style="border:0; border-top:1px solid var(--line); margin:20px 0;">
+
+  {% if result['status'] == 'entered' %}
+    <p>Your application is currently being reviewed by the grants committee. Please check back later.</p>
+  {% elif result['status'] == 'winner' %}
+    <div style="background:#f0fdf4; border:1px solid #bbf7d0; padding:20px; border-radius:8px; margin-bottom:20px;">
+      <h3 style="color:var(--green); margin-top:0;">🎉 Congratulations, your grant is approved!</h3>
+      <a class="btn" href="{{ url_for('chat') }}" style="margin-top:10px; display:inline-block;">💬 Message Grant Officer</a>
+      <table style="margin:10px 0;">
+        <tr><th style="width:200px; background:transparent; border:none;">Grant Amount:</th><td style="font-size:20px; font-weight:700; color:var(--navy); border:none;">{{ draw['prize'].split('(')[-1].replace(')','') if '(' in draw['prize'] else '$1,000,000' }}</td></tr>
+        <tr><th style="background:transparent; border:none;">Grant Type:</th><td style="border:none;">{{ result['grant_choice'] or 'General' }}</td></tr>
+        <tr><th style="background:transparent; border:none;">Disbursement Status:</th><td style="border:none;"><strong style="color:var(--blue);">Processing (Awaiting Bank Details)</strong></td></tr>
+        <tr><th style="background:transparent; border:none;">Next Step:</th><td style="border:none;">Contact your assigned Grant Officer at <a href="mailto:officer@nih.ae.org">officer@nih.ae.org</a> to arrange disbursement.</td></tr>
+      </table>
+    </div>
+    <a class="btn" href="{{ url_for('certificate', code=result['code']) }}" target="_blank">🖨️ Print Official Certificate</a>
+  {% elif result['status'] == 'not_selected' %}
+    <p class="mut">Your application was not selected in this cycle. You remain in the pool for future reviews.</p>
+  {% elif result['status'] == 'void' %}
+    <p class="mut" style="color:var(--red);">This application is currently inactive.</p>
+  {% endif %}
+</div>
+{% endif %}
+
+<form method="post" class="card no-print">
+  <input type="hidden" name="csrf" value="{{ csrf_token }}">
+  <div class="field">
+    <label for="code">Application Reference (e.g. APP-2026-XXXX)</label>
+    <input id="code" name="code" type="text" maxlength="20" placeholder="APP-2026-..."
+           value="{{ form.get('code', '') }}">
+  </div>
+  <p class="mut" style="margin:4px 0 16px; text-align:center;">— or —</p>
+  <div class="field">
+    <label for="full_name">Full Name</label>
+    <input id="full_name" name="full_name" type="text" maxlength="120" value="{{ form.get('full_name', '') }}">
+  </div>
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" maxlength="200" value="{{ form.get('email', '') }}">
+  </div>
+  <button class="btn" type="submit">Check Status</button>
+</form>
+{% endblock %}

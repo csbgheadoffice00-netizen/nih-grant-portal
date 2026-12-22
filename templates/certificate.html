@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Grant Certificate - {{ result['full_name'] }}</title>
+  <style>
+    body { font-family: 'Merriweather', Georgia, serif; background: #fff; color: #1e293b; padding: 40px; margin: 0; }
+    .cert-container { border: 10px solid #1a2b4c; padding: 40px; text-align: center; max-width: 800px; margin: 0 auto; position: relative; background: #fffdf8; }
+    .cert-container::before { content: ''; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px; border: 2px solid #c9a050; pointer-events: none; }
+    h1 { font-size: 36px; color: #1a2b4c; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
+    h2 { font-size: 20px; color: #64748b; font-weight: normal; margin-top: 0; }
+    .amount { font-size: 40px; color: #c9a050; font-weight: bold; margin: 30px 0; }
+    .name { font-size: 28px; border-bottom: 2px solid #1a2b4c; display: inline-block; padding: 0 40px 10px; margin: 20px 0; }
+    
+    .footer { margin-top: 60px; display: flex; justify-content: space-between; align-items: flex-end; font-family: sans-serif; font-size: 14px; color: #64748b; text-align: center; }
+    
+    /* The Signature */
+    .signature-box { width: 250px; }
+    .signature { font-family: 'Brush Script MT', 'Great Vibes', cursive; font-size: 32px; color: #1a2b4c; margin-bottom: 5px; transform: rotate(-5deg); }
+    .signature-line { border-bottom: 1px solid #1e293b; margin-bottom: 8px; }
+    
+    /* The Official Seal */
+    .seal-box { width: 150px; }
+    
+    @media print { 
+      body { padding: 0; } 
+      .cert-container { border-width: 6px; } 
+    }
+  </style>
+</head>
+<body onload="window.print()">
+  <div class="cert-container">
+    <p style="font-family: sans-serif; font-weight: bold; color: #c9a050; letter-spacing: 2px;">NATIONAL INSTITUTE OF HEALTH GRANT PROGRAM</p>
+    <h1>Certificate of Grant Approval</h1>
+    <h2>This document officially certifies that</h2>
+    
+    <div class="name">{{ result['full_name'] }}</div>
+    
+    <p style="font-family: sans-serif;">has been approved for the</p>
+    <h3 style="font-size: 24px; color: #1a2b4c; margin: 10px 0;">{{ result['grant_choice'] or 'NIH Impact Grant' }}</h3>
+    
+    <p style="font-family: sans-serif;">in the total amount of</p>
+    <div class="amount">{{ amount }}</div>
+    
+    <p style="font-family: sans-serif;">Application Reference: <strong>{{ result['code'] }}</strong></p>
+    <p style="font-family: sans-serif;">Date Approved: {{ result['created_at'][:10] }}</p>
+    
+    <div class="footer">
+      <!-- Signature -->
+      <div class="signature-box">
+        <div class="signature">Jonathan H. Sterling</div>
+        <div class="signature-line"></div>
+        <p><strong>Jonathan H. Sterling</strong><br>Director of Grant Operations</p>
+      </div>
+      
+      <!-- Official Seal -->
+      <div class="seal-box">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <!-- Ribbons -->
+          <path d="M40,90 L20,120 L45,115 L55,100 Z" fill="#b91c1c"/>
+          <path d="M80,90 L100,120 L75,115 L65,100 Z" fill="#b91c1c"/>
+          
+          <!-- Outer Gold Circle -->
+          <circle cx="60" cy="60" r="50" fill="#c9a050" stroke="#b58d3f" stroke-width="2"/>
+          
+          <!-- Inner Dark Circle -->
+          <circle cx="60" cy="60" r="42" fill="#1a2b4c"/>
+          
+          <!-- Gold Border Lines -->
+          <circle cx="60" cy="60" r="36" fill="none" stroke="#c9a050" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <circle cx="60" cy="60" r="25" fill="none" stroke="#c9a050" stroke-width="1"/>
+          
+          <!-- Star in the middle -->
+          <path d="M60,40 L63,52 L75,52 L65,60 L69,72 L60,65 L51,72 L55,60 L45,52 L57,52 Z" fill="#c9a050"/>
+          
+          <!-- Text Arc Top -->
+          <path id="top-curve" d="M 20,60 A 40,40 0 0,1 100,60" fill="none"/>
+          <text font-size="9" fill="#c9a050" font-weight="bold" font-family="sans-serif" letter-spacing="1">
+            <textPath href="#top-curve" startOffset="50%" text-anchor="middle">OFFICIAL SEAL</textPath>
+          </text>
+          
+          <!-- Text Arc Bottom -->
+          <path id="bottom-curve" d="M 20,60 A 40,40 0 0,0 100,60" fill="none"/>
+          <text font-size="8" fill="#c9a050" font-weight="bold" font-family="sans-serif" letter-spacing="1">
+            <textPath href="#bottom-curve" startOffset="50%" text-anchor="middle">NIH Grant Program 2026</textPath>
+          </text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+  <h1 style="margin:0">Organiser Dashboard</h1>
+  <div class="row" style="margin:0">
+    <a class="btn small ghost" href="{{ url_for('admin_export') }}">Export CSV</a>
+    <form method="post" action="{{ url_for('admin_logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button class="btn small ghost">Sign out</button></form>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card"><div class="stat">{{ stats['total'] or 0 }}</div><div class="mut">Total Applications</div></div>
+  <div class="card"><div class="stat">{{ stats['pending'] or 0 }}</div><div class="mut">Pending Review</div></div>
+  <div class="card"><div class="stat">{{ stats['winners'] or 0 }}</div><div class="mut">Grants Approved</div></div>
+  <div class="card"><div class="stat">{{ stats['voided'] or 0 }}</div><div class="mut">Voided</div></div>
+</div>
+
+<div class="card" style="border-left: 4px solid #dc2626;">
+  <h2>Admin Security</h2>
+  <form method="post" action="{{ url_for('admin_password') }}" style="display:flex; gap:10px; flex-wrap: wrap;">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <input type="password" name="new_password" placeholder="New Password (min 8 chars)" required style="flex:1; padding:10px; border:1px solid var(--line); border-radius:6px; min-width: 200px;">
+    <button class="btn small" style="background:#dc2626;">Update Password</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Open a New Selection</h2>
+  <form method="post" action="{{ url_for('admin_commit_draw') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <div class="field"><label>Grant Name</label><input type="text" name="prize" maxlength="120" value="Global Impact Grant"></div>
+    <div class="field">
+      <label>Grant Amount</label>
+      <select name="prize_amount">{% for amount in prize_amounts %}<option value="{{ amount }}">{{ amount }}</option>{% endfor %}</select>
+    </div>
+    <div class="field"><label>Number of Recipients</label><input type="text" name="winners_count" value="1" inputmode="numeric"></div>
+    <button class="btn">Commit Selection</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Selection History</h2>
+  <div style="overflow-x: auto;">
+    <table style="min-width: 600px;">
+      <thead><tr><th>#</th><th>Grant</th><th>Recipients</th><th>Status</th><th>Verification Hash</th><th></th></tr></thead>
+      <tbody>
+      {% for d in draws %}
+        <tr>
+          <td>{{ d['id'] }}</td><td>{{ d['prize'] }}</td><td>{{ d['winners_count'] }}</td>
+          <td><span class="pill {{ 'pill-ok' if d['status']=='drawn' else 'pill-info' }}">{{ 'Revealed' if d['status']=='drawn' else 'Committed' }}</span></td>
+          <td><span class="code">{{ d['seed_hash'][:16] }}…</span></td>
+          <td>
+            {% if d['status'] == 'committed' %}
+            <form method="post" action="{{ url_for('admin_reveal_draw', draw_id=d['id']) }}" onsubmit="return confirm('Reveal now?');">
+              <input type="hidden" name="csrf" value="{{ csrf_token }}">
+              <button class="btn small">Reveal &amp; Approve</button>
+            </form>
+            {% else %}<a href="{{ url_for('draw_detail', draw_id=d['id']) }}">Verify</a>{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Applications</h2>
+  <div style="overflow-x: auto;">
+    <table style="min-width: 900px;">
+      <thead><tr><th>Code</th><th>Name</th><th>Country</th><th>Email</th><th>Grant</th><th>Heard Via</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td><span class="code">{{ r['code'] }}</span></td>
+          <td>{{ r['full_name'] }}</td>
+          <td><strong style="color: var(--navy);">{{ r['community'] }}</strong></td>
+          <td class="mut">{{ r['email'] }}</td>
+          <td>{{ r['grant_choice'] or 'None' }}</td>
+          <td class="mut" style="font-size:12px;">{{ r['referral_source'] or 'N/A' }}</td>
+          <td><span class="pill {{ 'pill-info' if r['status']=='entered' else 'pill-ok' if r['status']=='winner' else 'pill-mut' if r['status']=='not_selected' else 'pill-bad' }}">{{ 'Pending' if r['status']=='entered' else 'Approved' if r['status']=='winner' else 'Waitlist' if r['status']=='not_selected' else 'Voided' }}</span></td>
+          <td class="mut">{{ r['created_at'][:10] }}</td>
+          <td>
+            <div style="display:flex; gap:6px;">
+              {% if r['status'] == 'winner' %}<a class="btn small ghost" href="{{ url_for('admin', chat_with=r['id']) }}#chat-box">💬 Chat</a>{% endif %}
+              {% if r['status'] != 'void' %}
+              <form method="post" action="{{ url_for('admin_void_entry', entry_id=r['id']) }}" onsubmit="return confirm('Void this application?');" style="margin:0;">
+                <input type="hidden" name="csrf" value="{{ csrf_token }}">
+                <button class="btn small ghost" style="color:var(--red); border-color:var(--red);">Void</button>
+              </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if chat_user %}
+<div id="chat-box" class="card" style="border: 3px solid var(--navy); margin-top:40px; max-width: 100%; overflow: hidden;">
+  <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:15px; margin-bottom:20px;">
+    <div>
+      <h2 style="margin:0; border:none; padding:0;">Secure Chat: {{ chat_user['full_name'] }}</h2>
+      <span class="mut">Ref: {{ chat_user['code'] }} · Country: {{ chat_user['community'] }}</span>
+    </div>
+    <a href="{{ url_for('admin') }}" class="btn small ghost">Close Chat</a>
+  </div>
+  
+  <div style="height: 350px; overflow-y: auto; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 15px;">
+    {% if not chat_messages %}<p class="mut" style="text-align:center; margin-top: 120px;">No messages yet.</p>{% endif %}
+    {% for msg in chat_messages %}
+      <div style="max-width: 85%; padding: 12px 16px; border-radius: 8px; font-size: 15px; {% if msg['sender'] == 'admin' %}background: var(--navy); color: #fff; align-self: flex-end;{% else %}background: #fff; border: 1px solid var(--line); align-self: flex-start;{% endif %}">
+        <div style="font-size: 11px; opacity: 0.7; margin-bottom: 4px;">{{ 'You (Officer)' if msg['sender'] == 'admin' else chat_user['full_name'] }} · {{ msg['created_at'][11:16] }}</div>
+        {% if msg['message'] %}<div>{{ msg['message'] }}</div>{% endif %}
+        {% if msg['image_path'] %}<div style="margin-top: 8px;"><img src="{{ url_for('static', filename='uploads/' + msg['image_path']) }}" style="max-width: 100%; border-radius: 5px;"></div>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <form method="post" action="{{ url_for('admin_chat', entry_id=chat_user['id']) }}#chat-box" enctype="multipart/form-data" style="display:flex; flex-wrap: wrap; gap:10px;">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <input type="file" name="image" accept="image/*" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px;">
+    <div style="display: flex; gap: 10px; width: 100%;">
+      <input type="text" name="message" placeholder="Type your reply..." autocomplete="off" style="flex:1; padding:12px; border:1px solid var(--line); border-radius:6px;">
+      <button class="btn" type="submit" style="margin: 0;">Send</button>
+    </div>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

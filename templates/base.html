@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>{% block title %}NIH National Institute of Health Grant{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#1a2b4c; --navy-light:#2a4070; --gold:#c9a050; --gold-hover:#b58d3f;
+      --bg:#f8f9fa; --card:#ffffff; --line:#e2e8f0; --text:#1e293b; --mut:#64748b;
+      --green:#16a34a; --red:#dc2626; --blue:#2563eb;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);
+         font:16px/1.6 'Inter', system-ui, -apple-system, sans-serif}
+    h1, h2, h3 { font-family: 'Merriweather', serif; color: var(--navy); margin-top: 0; }
+    a{color:var(--blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+    
+    /* Top Gov Bar */
+    .gov-bar { background: #0f172a; color: #cbd5e1; font-size: 12px; padding: 6px 0; text-align: right; }
+    .gov-bar .wrap { display: flex; justify-content: space-between; }
+    
+    .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+    header{border-bottom:3px solid var(--gold);background:var(--navy);position:sticky;top:0;z-index:5}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:75px}
+    .brand{font-size:22px;font-weight:700;color:#fff;display:flex;align-items:center;gap:10px}
+    .brand:hover{text-decoration:none}
+    nav a{margin-left:22px;color:#e2e8f0;font-size:15px;font-weight:500}
+    nav a:hover{color:var(--gold);text-decoration:none}
+    
+    main{padding:40px 0 80px; min-height: 60vh;}
+    .lead{font-size:18px;color:var(--mut);margin:0 0 24px}
+    .mut{color:var(--mut)}
+    
+    .hero { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 40px; margin-bottom: 30px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); text-align: center; border-top: 4px solid var(--navy); }
+    
+    .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:30px 0}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin:20px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.02);}
+    .card h2 { border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-bottom: 20px; font-size: 20px; }
+    
+    .btn{display:inline-block;background:var(--gold);color:#fff;font-weight:600;
+         padding:12px 24px;border-radius:6px;border:none;cursor:pointer;font-size:16px; transition: all 0.2s;}
+    .btn:hover{background:var(--gold-hover);text-decoration:none; color: #fff;}
+    .btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+    .btn.ghost:hover{background:var(--navy);color:#fff}
+    .btn.small{padding:8px 14px;font-size:14px}
+    
+    .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px; justify-content: center;}
+    form .field{margin:0 0 18px}
+    label{display:block;font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px}
+    input[type=text],input[type=email],input[type=tel],input[type=password],select{
+      width:100%;padding:12px;background:#fff;border:1px solid #cbd5e1;
+      border-radius:6px;color:var(--text);font-size:15px; font-family: 'Inter', sans-serif;}
+    input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(26,43,76,0.1)}
+    
+    .check{display:flex;gap:12px;align-items:flex-start;font-size:14px;margin:0 0 14px; color: var(--mut);}
+    .check input{margin-top:4px}
+    
+    .note{border:1px solid var(--line);border-left:4px solid var(--blue);
+          background:#eff6ff;padding:16px;border-radius:6px;margin:20px 0; color: var(--text);}
+    .err{border-left-color:var(--red);background:#fef2f2;}
+    .okbox{border-left-color:var(--green);background:#f0fdf4;}
+    
+    .pill{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600; text-transform: uppercase; letter-spacing: 0.5px;}
+    .pill-info{background:#dbeafe;color:#1e40af}
+    .pill-ok{background:#dcfce7;color:#166534}
+    .pill-mut{background:#f1f5f9;color:#475569}
+    .pill-bad{background:#fee2e2;color:#991b1b}
+    
+    table{width:100%;border-collapse:collapse;font-size:14px; margin-top: 10px;}
+    th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+    th{color:var(--navy);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em; background: #f8fafc;}
+    tr:hover { background: #f8fafc; }
+    
+    .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em;
+          background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:4px 8px;
+          word-break:break-all; color: var(--navy); font-weight: 600;}
+          
+    footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:30px 0; background: #fff; margin-top:auto;}
+    .stat{font-size:32px;font-weight:700;color:var(--navy); font-family: 'Merriweather', serif;}
+    
+    /* MOBILE FIXES */
+    @media screen and (max-width: 768px) {
+      .wrap { padding: 0 10px; }
+      .bar { flex-direction: column; height: auto; padding: 10px 0; gap: 10px; }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+      nav a { margin: 0; font-size: 13px; padding: 6px 10px; background: rgba(255,255,255,0.05); border-radius: 6px; }
+      h1 { font-size: 26px; }
+      .hero { padding: 20px 15px; }
+      .grid { grid-template-columns: 1fr; } 
+      .card { padding: 15px; margin: 15px 0; }
+      .stat { font-size: 22px; }
+      .row { justify-content: stretch; flex-direction: column; }
+      .row .btn { text-align: center; width: 100%; }
+      .gov-bar .wrap { flex-direction: column; text-align: center; gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+<div class="gov-bar">
+  <div class="wrap">
+    <span>An official program of the National Institute of Health Grant Program</span>
+    <span>🔒 Secure Connection</span>
+  </div>
+</div>
+
+<!-- FRAUD WARNING BANNER -->
+<div style="background: #fef2f2; border-bottom: 1px solid #fecaca; padding: 10px 0; text-align: center; font-size: 13px; color: #991b1b; font-weight: 600;">
+  <div class="wrap">
+    ⚠️ WARNING: The NIH Grant Program is not permitted to deduct from the grant.  If someone asks for percentage<a href="{{ url_for('chat') }}" style="color: #991b1b; text-decoration: underline;"> report them to your Grant Officer immediately</a>.
+  </div>
+</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="{{ url_for('index') }}">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      NIH Grant Program Grant Portal
+    </a>
+    <nav>
+      <a href="{{ url_for('enter') }}">Apply Now</a>
+      <a href="{{ url_for('check') }}">Check Status</a>
+      <a href="{{ url_for('winners') }}">Approved Grants</a>
+      <a href="{{ url_for('chat') }}">Officer Chat</a>
+      {% if session.get('admin') %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  {% with msgs = get_flashed_messages() %}
+    {% if msgs %}<div class="note okbox">{% for m in msgs %}<div>{{ m }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+    <div>
+      <strong>National Institute of Health Grant Program</strong><br>
+      <span style="font-size:11px;">Reg. No. 8842-NIH Grant Program. Certified 2026.</span>
+    </div>
+    <div style="text-align:right">
+      <a href="{{ url_for('terms') }}">Terms & Conditions</a> · <a href="#">Privacy Policy</a><br>
+      <span style="font-size:11px;">© 2026 NIH Grant Program. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+      var t = b.textContent; b.textContent = "Copied!"; setTimeout(function(){ b.textContent = t; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>

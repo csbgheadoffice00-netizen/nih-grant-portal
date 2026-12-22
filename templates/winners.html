@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Grant Results</h1>
+<p class="lead">Below are the recent grant applicants and their status.</p>
+
+{% for item in draws %}
+<div class="card">
+  <h2>{{ item['draw']['prize'] }}</h2>
+  <p class="mut">Processed {{ item['draw']['drawn_at'] }}</p>
+  <table>
+    <thead><tr><th>#</th><th>Name</th><th>Country</th><th>Grant Type</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for w in item['winners'] %}
+      {% set e = w['entry'] %}
+      <tr>
+        <td>{{ w['rank'] }}</td>
+        <td>{% if e['publicity'] %}{{ e['full_name'] }}{% else %}{{ mask_name(e['full_name']) }}{% endif %}</td>
+        <td>{{ e['community'] }}</td>
+        <td>{{ e['grant_choice'].split('(')[0] if '(' in e['grant_choice'] else e['grant_choice'] }}</td>
+        <td style="font-weight:bold;">{{ e['grant_choice'].split('(')[-1].replace(')','') if '(' in e['grant_choice'] else '$100,000' }}</td>
+        <td>
+          <span class="pill {{ 'pill-ok' if e['status']=='winner' else 'pill-bad' }}">
+            {{ 'Approved' if e['status']=='winner' else 'Declined' }}
+          </span>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endfor %}
+{% endblock %}

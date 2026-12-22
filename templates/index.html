@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- LIVE TRACKER BANNER -->
+<div style="background: var(--navy); color: white; padding: 12px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+  <div>
+    <div style="font-size: 20px; font-weight: bold; color: var(--gold);">12,408</div>
+    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Applications this week</div>
+  </div>
+  <div style="border-left: 1px solid rgba(255,255,255,0.2); border-right: 1px solid rgba(255,255,255,0.2); padding: 0 20px;">
+    <div style="font-size: 20px; font-weight: bold; color: var(--gold);">$14,500,000</div>
+    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Total Distributed</div>
+  </div>
+  <div>
+    <div style="font-size: 20px; font-weight: bold; color: var(--gold);">{{ total }}</div>
+    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Current Applicants</div>
+  </div>
+</div>
+
+<section class="hero">
+  <h1>Global Impact Grant 2026</h1>
+  <p class="lead">The NIH Grant Program is accepting applications for the 2026 cycle. Grants range from $100,000 to $1,000,000.</p>
+  <p class="mut" style="color:var(--red); font-weight:600; font-size:14px;">⚠️ Next review board meets in 4 days. Applications close soon.</p>
+  <div class="row">
+    <a class="btn" href="{{ url_for('enter') }}">Start Application</a>
+    <a class="btn ghost" href="{{ url_for('check') }}">Check My Status</a>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="card" style="margin:0; text-align:center;">
+    <h3>💰 Direct Funding</h3>
+    <p class="mut">Approved applicants receive direct disbursements between $100k and $1M.</p>
+  </div>
+  <div class="card" style="margin:0; text-align:center;">
+    <h3>🤝 Community Impact</h3>
+    <p class="mut">Dedicated to funding housing, education, and small business startups.</p>
+  </div>
+  <div class="card" style="margin:0; text-align:center;">
+    <h3>🛡️ Transparent Review</h3>
+    <p class="mut">Our cryptographic verification ensures all applicants are reviewed fairly.</p>
+  </div>
+</div>
+
+{% if committed %}
+<div class="card" style="border-left: 4px solid var(--gold);">
+  <h2>Upcoming Review Cycle</h2>
+  <p class="mut">Fund: <strong>{{ committed['prize'] }}</strong> · {{ committed['winners_count'] }} recipient(s)</p>
+  <p style="font-size:13px;">Verification Hash: <span class="code">{{ committed['seed_hash'] }}</span></p>
+</div>
+{% endif %}
+
+<div class="card">
+  <h2>Success Stories</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); margin:0;">
+    <div>
+      <p style="font-style:italic; color:var(--mut);">"I applied for the Housing Grant and received $250,000. The process was completely transparent."</p>
+      <p style="font-weight:600; font-size:14px; margin-top:10px;">— Maria S., Spain</p>
+    </div>
+    <div>
+      <p style="font-style:italic; color:var(--mut);">"The Business Startup Grant allowed me to expand my company and hire 5 new employees."</p>
+      <p style="font-weight:600; font-size:14px; margin-top:10px;">— David K., Kenya</p>
+    </div>
+    <div>
+      <p style="font-style:italic; color:var(--mut);">"I never thought I'd qualify for an education grant. The verification process gave me complete peace of mind."</p>
+      <p style="font-weight:600; font-size:14px; margin-top:10px;">— Sarah J., Canada</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Recently Approved Grants</h2>
+  {% if last %}
+    <table>
+      <thead><tr><th>Name</th><th>Country</th><th>Grant Type</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for w in winners %}
+          <tr>
+            <td><strong>{{ w['full_name'] }}</strong></td>
+            <td>{{ w['community'] }}</td>
+            <td>{{ w['grant_choice'] or 'General' }}</td>
+            <td style="color:var(--green); font-weight:600;">Approved</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p style="margin-top:20px"><a href="{{ url_for('winners') }}" style="font-weight:600;">View all approved applicants →</a></p>
+  {% else %}
+    <p class="mut">No grants have been approved yet.</p>
+  {% endif %}
+</div>
+
+<!-- CLICKABLE FAQ SECTION -->
+<div class="card">
+  <h2>Frequently Asked Questions</h2>
+  <p class="mut" style="margin-bottom: 20px;">Click on a question below to speak directly with a Grant Officer.</p>
+  
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <a href="{{ url_for('chat') }}" style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; color: var(--navy); font-weight: 600; text-decoration: none; transition: all 0.2s;" onmouseover="this.style.background='#eff6ff'; this.style.borderColor='var(--blue)'" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='var(--line)'">
+      <span>How do I know if I am eligible for a grant?</span>
+      <span style="color: var(--blue);">Ask an Officer →</span>
+    </a>
+    
+    <a href="{{ url_for('chat') }}" style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; color: var(--navy); font-weight: 600; text-decoration: none; transition: all 0.2s;" onmouseover="this.style.background='#eff6ff'; this.style.borderColor='var(--blue)'" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='var(--line)'">
+      <span>When will the funds be disbursed to winners?</span>
+      <span style="color: var(--blue);">Ask an Officer →</span>
+    </a>
+
+    <a href="{{ url_for('chat') }}" style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; color: var(--navy); font-weight: 600; text-decoration: none; transition: all 0.2s;" onmouseover="this.style.background='#eff6ff'; this.style.borderColor='var(--blue)'" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='var(--line)'">
+      <span>Is there an application fee to apply?</span>
+      <span style="color: var(--blue);">Ask an Officer →</span>
+    </a>
+
+    <a href="{{ url_for('chat') }}" style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; color: var(--navy); font-weight: 600; text-decoration: none; transition: all 0.2s;" onmouseover="this.style.background='#eff6ff'; this.style.borderColor='var(--blue)'" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='var(--line)'">
+      <span>How does the cryptographic verification process work?</span>
+      <span style="color: var(--blue);">Ask an Officer →</span>
+    </a>
+  </div>
+</div>
+
+{% endblock %}

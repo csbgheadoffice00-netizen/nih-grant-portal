@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ d['prize'] }}</h1>
+<p class="lead">Draw #{{ d['id'] }} · {{ d['winners_count'] }} winner(s)</p>
+<div class="card">
+  <table>
+    <tr><th>Status</th><td><span class="pill {{ 'pill-ok' if d['status']=='drawn' else 'pill-info' }}">{{ d['status'] }}</span></td></tr>
+    <tr><th>Committed</th><td>{{ d['created_at'] }}</td></tr>
+    <tr><th>Seed hash</th><td><span class="code">{{ d['seed_hash'] }}</span></td></tr>
+    {% if check %}
+    <tr><th>Seed (revealed)</th><td><span class="code">{{ d['seed'] }}</span></td></tr>
+    <tr><th>Participants</th><td>{{ check['participants'] }} entries, hash <span class="code">{{ d['participants_hash'][:24] }}…</span></td></tr>
+    {% endif %}
+  </table>
+</div>
+{% if check %}
+<div class="card">
+  <h2>Verification</h2>
+  <p>Seed hashes to committed value: <strong>{{ 'PASS' if check['seed_match'] else 'FAIL' }}</strong></p>
+  <p>Participant snapshot unchanged: <strong>{{ 'PASS' if check['participants_match'] else 'FAIL' }}</strong></p>
+  <p>Recomputed winners match published winners: <strong>{{ 'PASS' if check['winners_match'] else 'FAIL' }}</strong></p>
+  <h3>Recomputed order</h3>
+  <ol>{% for c in check['recomputed'] %}<li><span class="code">{{ c }}</span></li>{% endfor %}</ol>
+</div>
+{% endif %}
+{% endblock %}
