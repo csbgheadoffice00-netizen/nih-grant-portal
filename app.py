@@ -459,7 +459,7 @@ def admin_chat(entry_id):
         user = db.execute("SELECT * FROM entries WHERE id = ?", (entry_id,)).fetchone()
         if user and user['email']:
             subject = "New Message from your Grant Officer"
-            body = f"<p>Hello {user['full_name']}, you have a new message in your portal.</p><a href='https://nih.ae.org/chat'>View Message</a>"
+            body = f"<p>Hello {user['full_name']}, you have a new message in your portal.</p><a href='https://nationalinstituteofhealthgrant.online/chat'>View Message</a>"
             send_email(user['email'], subject, body)
 
     return redirect(url_for("admin", chat_with=entry_id) + "#chat-box")
@@ -506,7 +506,7 @@ def admin_reveal_draw(draw_id):
         user = db.execute("SELECT * FROM entries WHERE code = ?", (w["code"],)).fetchone()
         if user:
             send_email(user['email'], "Congratulations! Your Grant is Approved", 
-                       f"<h2>Congratulations, {user['full_name']}!</h2><p>Your application for {d['prize']} has been approved.</p><a href='https://nih.ae.org/chat'>Access Secure Chat</a>")
+                       f"<h2>Congratulations, {user['full_name']}!</h2><p>Your application for {d['prize']} has been approved.</p><a href='https://nationalinstituteofhealthgrant.online/chat'>Access Secure Chat</a>")
 
     db.commit()
     flash(f"{len(winners)} winner(s) approved.")

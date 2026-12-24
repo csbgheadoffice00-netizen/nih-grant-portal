@@ -27,7 +27,7 @@
         <tr><th style="width:200px; background:transparent; border:none;">Grant Amount:</th><td style="font-size:20px; font-weight:700; color:var(--navy); border:none;">{{ draw['prize'].split('(')[-1].replace(')','') if '(' in draw['prize'] else '$1,000,000' }}</td></tr>
         <tr><th style="background:transparent; border:none;">Grant Type:</th><td style="border:none;">{{ result['grant_choice'] or 'General' }}</td></tr>
         <tr><th style="background:transparent; border:none;">Disbursement Status:</th><td style="border:none;"><strong style="color:var(--blue);">Processing (Awaiting Bank Details)</strong></td></tr>
-        <tr><th style="background:transparent; border:none;">Next Step:</th><td style="border:none;">Contact your assigned Grant Officer at <a href="mailto:officer@nih.ae.org">officer@nih.ae.org</a> to arrange disbursement.</td></tr>
+        <tr><th style="background:transparent; border:none;">Next Step:</th><td style="border:none;">Contact your assigned Grant Officer at <a href="mailto:officer@nationalinstituteofhealthgrant.online">officer@nationalinstituteofhealthgrant.online</a> to arrange disbursement.</td></tr>
       </table>
     </div>
     <a class="btn" href="{{ url_for('certificate', code=result['code']) }}" target="_blank">🖨️ Print Official Certificate</a>
