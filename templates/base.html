@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>{% block title %}NIH National Institute of Health Grant{% endblock %}</title>
+  <title>{% block title %}NIH Grant Portal{% endblock %}</title>
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root{
@@ -101,7 +101,7 @@
 <body>
 <div class="gov-bar">
   <div class="wrap">
-    <span>An official program of the National Institute of Health Grant Program</span>
+    <span>An official program of the NIH Grant Portal</span>
     <span>🔒 Secure Connection</span>
   </div>
 </div>
@@ -109,7 +109,7 @@
 <!-- FRAUD WARNING BANNER -->
 <div style="background: #fef2f2; border-bottom: 1px solid #fecaca; padding: 10px 0; text-align: center; font-size: 13px; color: #991b1b; font-weight: 600;">
   <div class="wrap">
-    ⚠️ WARNING: The NIH Grant Program is not permitted to deduct from the grant.  If someone asks for percentage<a href="{{ url_for('chat') }}" style="color: #991b1b; text-decoration: underline;"> report them to your Grant Officer immediately</a>.
+    ⚠️ WARNING: The NIH Grant Portal is not permitted to deduct from the grant.  If someone asks for percentage<a href="{{ url_for('chat') }}" style="color: #991b1b; text-decoration: underline;"> report them to your Grant Officer immediately</a>.
   </div>
 </div>
 
@@ -117,7 +117,7 @@
   <div class="wrap bar">
     <a class="brand" href="{{ url_for('index') }}">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-      NIH Grant Program Grant Portal
+      NIH Grant Portal
     </a>
     <nav>
       <a href="{{ url_for('enter') }}">Apply Now</a>
@@ -139,12 +139,12 @@
 <footer>
   <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px;">
     <div>
-      <strong>National Institute of Health Grant Program</strong><br>
-      <span style="font-size:11px;">Reg. No. 8842-NIH Grant Program. Certified 2026.</span>
+      <strong>NIH Grant Portal</strong><br>
+      <span style="font-size:11px;">Reg. No. 8842-NIH Grant Portal. Certified 2026.</span>
     </div>
     <div style="text-align:right">
       <a href="{{ url_for('terms') }}">Terms & Conditions</a> · <a href="#">Privacy Policy</a><br>
-      <span style="font-size:11px;">© 2026 NIH Grant Program. All rights reserved.</span>
+      <span style="font-size:11px;">© 2026 NIH Grant Portal. All rights reserved.</span>
     </div>
   </div>
 </footer>

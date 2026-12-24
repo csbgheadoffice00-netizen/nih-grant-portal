@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NIH National Institute of Health Grant - Professional Portal with Email Notifications."""
+"""NIH Grant Portal - Professional Portal with Email Notifications."""
 
 import csv
 import hashlib
